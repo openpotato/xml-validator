@@ -1,0 +1,606 @@
+/*------------------------------------------------------------
+ * Copyright (c) STÜBER SYSTEMS GmbH. All rights reserved.
+ * Licensed under the GNU Affero General Public License v3.0.
+ *------------------------------------------------------------*/
+
+/* ------------------------------------------------------------
+ * Theme
+ * ------------------------------------------------------------ */
+
+/* Default color tokens for the light color scheme. */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f6f7f9;
+  --surface: #fff;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --primary: #18181b;
+  --primaryText: #fff;
+  --focus: #3b82f6;
+  --error: #b42318;
+  --success: #217647;
+}
+
+/* Adapt the color palette to the user's operating system preference. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --surface: #18181b;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #3f3f46;
+    --primary: #f4f4f5;
+    --primaryText: #18181b;
+    --focus: #60a5fa;
+    --error: #fda29b;
+    --success: #86efac;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Base styles
+ * ------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+/* Ensure that component display rules cannot override hidden elements. */
+[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+ * Page layout
+ * ------------------------------------------------------------ */
+
+/* Center the application while preserving horizontal page margins. */
+main {
+  width: min(1030px, calc(100% - 32px));
+  margin: 64px auto;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+.panel {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.panel + .panel {
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------
+ * Typography
+ * ------------------------------------------------------------ */
+
+h1 {
+  margin: 0 0 7px;
+  font-size: 30px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--text);
+}
+
+code {
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+  font-size: 0.92em;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+/* ------------------------------------------------------------
+ * Document editors
+ * ------------------------------------------------------------ */
+
+/*
+ * Display XML and XSD editors side by side.
+ * Allow both columns to shrink independently of their contents.
+ */
+.editors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.editor-group {
+  min-width: 0;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.editor-header > div {
+  min-width: 0;
+}
+
+/* Display filename, detected encoding and original file size. */
+.file-caption {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Shared textarea appearance for XML and XSD source text. */
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.editor {
+  height: 325px;
+  min-height: 160px;
+  padding: 13px;
+}
+
+/* Highlight the editor when a local file is dragged over it. */
+.editor.drag-over {
+  outline: 2px dashed var(--focus);
+  outline-offset: -3px;
+}
+
+/* Read-only previews remain scrollable and selectable. */
+.editor[readonly] {
+  cursor: default;
+}
+
+/* ------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------ */
+
+button {
+  height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.97);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Primary action, typically used for validation. */
+button.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primaryText);
+}
+
+/* Compact actions used alongside editor headings. */
+button.small-button {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Link-like actions without a visible button container. */
+button.text-button {
+  height: auto;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+ * Focus indicators
+ * ------------------------------------------------------------ */
+
+/*
+ * Provide a visible focus indicator for keyboard navigation
+ * without displaying an outline on every pointer interaction.
+ */
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+ * Supplementary schemas
+ * ------------------------------------------------------------ */
+
+.extra-controls {
+  margin-top: 7px;
+}
+
+/* Wrap supplementary schema chips when horizontal space is limited. */
+.supplementary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.supplementary:empty {
+  display: none;
+}
+
+/* Display each supplementary schema with its removal action. */
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.file-chip button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------
+ * Validation options
+ * ------------------------------------------------------------ */
+
+.format-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* Preserve native checkbox behavior and platform accessibility. */
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.format-options .hint {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------
+ * Application actions
+ * ------------------------------------------------------------ */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.shortcut {
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------------
+ * Background processing
+ * ------------------------------------------------------------ */
+
+/*
+ * Shared feedback panel for asynchronous file loading,
+ * character decoding and XML/XSD validation.
+ */
+.operation {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.operation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+/*
+ * Use the native progress element for determinate and indeterminate
+ * operations, retaining platform accessibility and animation.
+ */
+.operation progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-top: 10px;
+  accent-color: var(--primary);
+}
+
+/* ------------------------------------------------------------
+ * Validation results
+ * ------------------------------------------------------------ */
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Neutral status for ready, unchecked and cancelled operations. */
+.status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status.success {
+  color: var(--success);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.summary {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------
+ * Validation diagnostics
+ * ------------------------------------------------------------ */
+
+.diagnostics {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagnostics:empty {
+  display: none;
+}
+
+/* Individual diagnostic with support for long parser messages. */
+.diagnostic {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+/* Distinguish errors from non-fatal diagnostic warnings. */
+.diagnostic-kind {
+  color: var(--error);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.diagnostic-kind.warning {
+  color: var(--muted);
+}
+
+/* Navigate to an editor position or a read-only source excerpt. */
+.diagnostic-location {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/*
+ * Locations without a navigable source position remain readable
+ * but are presented without an interactive underline.
+ */
+.diagnostic-location:disabled {
+  opacity: 1;
+  cursor: default;
+  text-decoration: none;
+}
+
+/* Preserve line breaks and whitespace in parser diagnostic messages. */
+.diagnostic-message {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------------------------------------
+ * References
+ * ------------------------------------------------------------ */
+
+.references {
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.references li + li {
+  margin-top: 8px;
+}
+
+/* ------------------------------------------------------------
+ * Footer
+ * ------------------------------------------------------------ */
+
+.site-footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer p + p {
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------
+ * Responsive layout
+ * ------------------------------------------------------------ */
+
+/* Stack document editors vertically on smaller screens. */
+@media (max-width: 760px) {
+  main {
+    margin: 32px auto;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .editors {
+    grid-template-columns: 1fr;
+  }
+
+  .editor {
+    height: 230px;
+  }
+
+  .format-options {
+    align-items: flex-start;
+  }
+}
+
+/* Use full-width application actions on narrow mobile screens. */
+@media (max-width: 440px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}

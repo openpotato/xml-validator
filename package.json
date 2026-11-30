@@ -1,0 +1,26 @@
+{
+  "name": "xml-validator",
+  "version": "0.3.0",
+  "description": "A lightweight, browser-only tool for checking XML syntax and validating XML documents against XSD schemas.",
+  "author": "STÜBER SYSTEMS GmbH",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-validator.js",
+    "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/copy-validator.js",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "xmllint-wasm": "5.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

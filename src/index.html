@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Check XML syntax and validate XML against local XSD schemas, entirely in your browser." />
+  <meta name="author" content="STÜBER SYSTEMS GmbH" />
+  <meta name="application-name" content="XML Validator" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OpenPotato" />
+  <meta property="og:title" content="XML Validator" />
+  <meta property="og:description" content="Validate XML syntax and XSD entirely in your browser." />
+  <meta property="og:url" content="https://openpotato.github.io/xml-validator/" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="canonical" href="https://openpotato.github.io/xml-validator/" />
+  <link rel="license" href="https://github.com/openpotato/xml-validator/blob/main/LICENSE" />
+  <title>XML Validator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>XML Validator</h1>
+      <p class="subtitle">Check XML syntax and validate XML against an XML Schema (XSD), privately in your browser.</p>
+    </header>
+
+    <section class="panel" id="workspace" aria-label="XML validation workspace">
+      <div class="editors">
+        <section class="editor-group" aria-labelledby="xml-label">
+          <div class="editor-header">
+            <div>
+              <label for="xml" id="xml-label">XML document</label>
+              <p class="file-caption" id="xml-filename" title="Original file encoding and size">example.xml</p>
+            </div>
+            <button id="open-xml" type="button" class="small-button">Open XML</button>
+            <input type="file" id="xml-file" accept=".xml,.xhtml,.svg,text/xml,application/xml" hidden />
+          </div>
+          <textarea id="xml" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="xml-help"></textarea>
+          <p class="hint" id="preview-xml" hidden></p>
+          <button type="button" class="text-button" id="edit-xml" hidden>Open full document in editor (may be slow)</button>
+          <p class="hint" id="xml-help">Paste XML, open a local file, or drag and drop a file into the editor.</p>
+        </section>
+
+        <section class="editor-group" aria-labelledby="xsd-label">
+          <div class="editor-header">
+            <div>
+              <label for="xsd" id="xsd-label">XML Schema (XSD)</label>
+              <p class="file-caption" id="xsd-filename" title="Original file encoding and size">example.xsd</p>
+            </div>
+            <button id="open-xsd" type="button" class="small-button">Open XSD</button>
+            <input type="file" id="xsd-file" accept=".xsd,application/xml,text/xml" multiple hidden />
+          </div>
+          <textarea id="xsd" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="xsd-help"></textarea>
+          <p class="hint" id="preview-xsd" hidden></p>
+          <button type="button" class="text-button" id="edit-xsd" hidden>Open full schema in editor (may be slow)</button>
+          <p class="hint" id="xsd-help">Open one or more XSDs. The first file is the main schema; the others resolve <code>xs:include</code> / <code>xs:import</code>.</p>
+          <div class="supplementary" id="supplementary" aria-live="polite"></div>
+          <div class="extra-controls">
+            <button id="add-xsd" type="button" class="text-button">+ Add referenced XSDs</button>
+            <input type="file" id="extra-xsd-file" accept=".xsd,application/xml,text/xml" multiple hidden />
+          </div>
+        </section>
+      </div>
+
+      <div class="format-options">
+        <label class="checkbox"><input id="use-xsd" type="checkbox" checked />Validate against XSD</label>
+        <span class="hint">Uncheck to perform an XML syntax check only.</span>
+      </div>
+
+      <div class="actions">
+        <button id="validate" class="primary" type="button">Validate</button>
+        <button id="example" type="button">Load example</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <div class="operation" id="operation" hidden>
+        <div class="operation-header">
+          <span id="operation-message" role="status" aria-live="polite">Working…</span>
+          <button type="button" class="small-button" id="cancel-operation">Cancel</button>
+        </div>
+        <progress id="operation-progress" max="100" aria-label="Processing progress"></progress>
+      </div>
+      <p class="hint shortcut">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (or <kbd>⌘</kbd> + <kbd>Enter</kbd>)</p>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="result-header">
+        <h2 id="results-title">Validation results</h2>
+        <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+      </div>
+      <p id="summary" class="summary">The example is ready. Select <strong>Validate</strong> to check the XML and XSD.</p>
+      <ol id="diagnostics" class="diagnostics" aria-label="Validation diagnostics"></ol>
+    </section>
+
+    <section class="panel" aria-labelledby="references-title">
+      <h2 id="references-title">Standards &amp; references</h2>
+      <ul class="references">
+        <li><strong>XML 1.0:</strong> Defines the XML document syntax — <a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener noreferrer">W3C XML 1.0</a>.</li>
+        <li><strong>XML Namespaces:</strong> Defines namespace-qualified element and attribute names — <a href="https://www.w3.org/TR/xml-names/" target="_blank" rel="noopener noreferrer">W3C Namespaces in XML</a>.</li>
+        <li><strong>XML Schema:</strong> Defines XSD 1.0 validation rules and data types — <a href="https://www.w3.org/TR/xmlschema-1/" target="_blank" rel="noopener noreferrer">W3C XML Schema Part 1</a> and <a href="https://www.w3.org/TR/xmlschema-2/" target="_blank" rel="noopener noreferrer">Part 2</a>.</li>
+        <li><strong>Validation engine:</strong> libxml2 xmllint compiled to WebAssembly for local XSD validation — <a href="https://github.com/noppa/xmllint-wasm" target="_blank" rel="noopener noreferrer">xmllint-wasm</a>.</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <p><strong>Runs locally in your browser. No XML or XSD content is transmitted.</strong></p>
+      <p>Made with ❤️ in Berlin. Source code on <a href="https://github.com/openpotato/xml-validator">GitHub</a>.</p>
+    </footer>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
